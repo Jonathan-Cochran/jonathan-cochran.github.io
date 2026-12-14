@@ -20,7 +20,10 @@ A Hugo-based personal portfolio site using the `hugo-profile` theme. Content is 
 - `layouts/partials/sections/hero/index.html`: local override for the hero section.
 - `layouts/partials/sections/experience.html`: local override for the experience section.
 - `static/style.css`: custom CSS overrides loaded after the theme.
-- `static/js/experience-gallery.js`: experience gallery behavior.
+- `static/js/portfolio.js`: project filtering, timeline controls, jump dialog, copy actions and the Lab walkthrough.
+- `layouts/index.html` orders the homepage and renders recognition, about and contact.
+- `layouts/partials/sections/work.html` renders projects and their expandable stories.
+- `layouts/partials/sections/lab.html` renders the four stages of the homepage headline walkthrough.
 
 ## Core Conventions
 - Treat `config.yaml` as the canonical content document.

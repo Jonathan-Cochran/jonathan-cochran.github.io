@@ -1,0 +1,51 @@
+<section id="lab">
+  <h2>{{ .title }}</h2>
+  <div class="lab-tour">
+    <h3>{{ .name }}</h3>
+    <p>{{ .content }}</p>
+    <div class="lab-edit" hidden>
+      <label for="lab-headline">Try your own headline</label>
+      <button type="button">Reset</button>
+      <input id="lab-headline" value="{{ site.Params.hero.subtitle }}" maxlength="140" autocomplete="off" aria-describedby="lab-note">
+      <span id="lab-note">This preview stays in your browser. Nothing gets published.</span>
+    </div>
+    <div class="lab-steps" role="group" aria-label="Walkthrough steps" hidden>
+      {{ range $i, $step := .steps }}
+      <button aria-controls="lab-step-{{ $i }}"><span>0{{ add 1 $i }}</span>{{ .label }}</button>
+      {{ end }}
+    </div>
+    <div aria-live="polite">
+      {{ range $i, $step := .steps }}
+      <div class="lab-stage" id="lab-step-{{ $i }}">
+        <div>
+          <h4>{{ .title }}</h4>
+          <p>{{ .content }}</p>
+          <a href="{{ $.repo }}{{ with .path }}/blob/main/{{ . }}{{ end }}">{{ .link }} ↗</a>
+        </div>
+        <div class="lab-sample">
+          {{ if eq $i 0 }}
+            <small>config.yaml</small>
+            <pre>params:
+  hero:
+    subtitle: <span id="lab-yaml">{{ site.Params.hero.subtitle | jsonify }}</span></pre>
+          {{ else if eq $i 1 }}
+            <small>hero/index.html</small>
+            <pre>{{ `{{ with .Site.Params.hero }}
+  <div class="headline">{{ .subtitle }}</div>
+{{ end }}` }}</pre>
+          {{ else if eq $i 2 }}
+            <small>GitHub Actions</small>
+            <pre>$ hugo --minify</pre>
+            <small>public/index.html</small>
+            <pre id="lab-html">&lt;div class="headline"&gt;{{ site.Params.hero.subtitle }}&lt;/div&gt;</pre>
+          {{ else }}
+            <small>{{ (urls.Parse site.BaseURL).Host }} · Preview</small>
+            <div class="lab-name">{{ site.Params.hero.intro }} {{ site.Params.hero.title }}</div>
+            <div class="headline" id="lab-preview">{{ site.Params.hero.subtitle }}</div>
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>

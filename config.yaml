@@ -23,43 +23,22 @@ markup:
     renderer:
       unsafe: true
 
-#Menus:
-#  main:
-    #- identifier: blog
-    #  name: Blog
-    #  title: Blog posts
-    #  url: /blogs
-    #  weight: 1
-    #- identifier: gallery
-    #  name: Gallery
-    #  title: Blog posts
-    #  url: /gallery
-    #  weight: 2
-    #Dropdown menu
-    # - identifier: dropdown
-    #   title: Example dropdown menu
-    #   name: Dropdown
-    #   weight: 3
-    # - identifier: dropdown1
-    #   title: example dropdown 1
-    #   name: example 1
-    #   url: /#
-    #   parent: dropdown
-    #   weight: 1
-    # - identifier: dropdown2
-    #   title: example dropdown 2
-    #   name: example 2
-    #   url: /#
-    #   parent: dropdown
-    #   weight: 2
+menus:
+  main:
+    - {name: Work, url: "/#projects", weight: 1}
+    - {name: Journey, url: "/#experience", weight: 2}
+    - {name: Recognition, url: "/#achievements", weight: 3}
+    - {name: About, url: "/#about", weight: 4}
+    - {name: Lab, url: "/#lab", weight: 5}
+    - {name: Contact, url: "/#contact", weight: 6}
 
 params:
   title: "Jonathan Cochran"
-  description: From the mind of a digital introvert - where introspection fuels innovation.
+  description: Jonathan Cochran, technology leader and developer in Columbus, Ohio. Explore my apps, work with AI, and career in technology.
   staticPath: "" # The path to serve the static files from
   customCSS: true
   customScripts: |
-    <script src="/js/experience-gallery.js"></script>
+    <script src="/js/portfolio.js"></script>
   favicon: "/fav.png"
 
   # Whether to serve bootstrap css and js files from CDN or not. Can be set to true, "css" or "js" to choose between
@@ -111,21 +90,21 @@ params:
     disableSearch: true
     # searchPlaceholder: "Search"
     menus:
-      disableAbout: false
-      disableExperience: false
-      disableProjects: false
-      disableAchievements: false
-      disableEducation: false
-      disableContact: false
+      disableAbout: true
+      disableExperience: true
+      disableProjects: true
+      disableAchievements: true
+      disableEducation: true
+      disableContact: true
 
   # Hero
   hero:
     enable: true
-    intro: "Hi, my name is"
+    intro: "Hi, I’m"
     title: "Jonathan."
-    subtitle: "I turn user empathy into human-centered innovation." #"Delving into the innovative history of a digital introvert."
-    stat: "20+ years leading human-centered digital experiences"
-#    content: "A passionate innovator. I believe in the power of user empathy to transform businesses; by deeply understanding their needs, we can craft the next wave of innovative solutions."
+    subtitle: "I lead technology teams and build things."
+    stat: "20+ years in tech · Columbus, OH"
+    content: "At Nationwide, I explore how AI can help insurance agents. After hours, I build apps for everything from career growth to college football."
     image: /images/hero.jpg
     bottomImage:
       enable: true
@@ -152,224 +131,194 @@ params:
     title: "About Me"
     image: "/images/me.png"
     content: |-
-      I’m a technology and innovation leader based in Columbus, OH, currently working at Nationwide Insurance, where I focus on solving real problems for insurance agents through thoughtful application of technology, AI, and design thinking. My work lives at the intersection of human needs and technical possibility—helping translate messy, real-world challenges into practical, scalable solutions.
+      Early in my career I built a portal for pharmacies. Since then, I’ve led teams building insurance, financial services, and private aviation products. At Cardinal Health I got to explore a different question. What would it take to bring hospital care into someone’s home?
 
-      With a background in computer science and mathematics, I’ve spent my career operating where strategy meets execution: building, guiding, and refining initiatives that blend AI, design thinking, lean principles, and agile delivery. I’m particularly interested in how emerging technologies can reduce friction, amplify human judgment, and create better experiences—not just shinier tools.
+      Today I’m back at Nationwide. I like to start with the person doing the work, build a small prototype, and find out where my assumptions break. As a leader I care about giving people room to grow and keeping stakeholders in the loop.
 
       Outside of work, I enjoy time with my family, being outdoors, and running. “Enjoy” might be generous. I do run.
+    focus:
+      - {name: AI, tools: "AI agents, GPT API, prompt engineering"}
+      - {name: Development, tools: "JavaScript, React, Node.js, Wasp, Hugo, HTML, CSS"}
+      - {name: Design, tools: "Human-centered design, systems thinking, prototyping"}
+      - {name: Data, tools: "Geospatial data, PostgreSQL, MySQL"}
 
-      **Principles I Lead With:**
-      - Career Development: Demonstrate a commitment to each team member's growth, not just project objectives.
-      - Transparency with Stakeholders: Maintain open communication and proactively share updates to remove surprises.
-    skills:
-      enable: true
-      title: "Recent Focus Areas:"
-      items:
-        - "Design Thinking"
-        - "AI agents"
-        - "Human-centered design"
-        - "CSS"
-        - "JavaScript"
-        - "React"
-        - "node"
-        - "hugo"
-        - "GPT API"
-        - "Wasp-lang"
-        - "geospatial data"
-        - "Prompt engineering"
-        - "HTML"
-        - "Systems thinking"
-        - "Prototyping"
-
-  # Experience
   experience:
     enable: true
-    # title: "Custom Name"
+    title: Professional Journey
     items:
-      - job: "Back to Nationwide Insurance"
-        date: "2025"
-        content: |
-          Started back at Nationwide as a Director, Technology Innovation Consultant Leader focused on helping drive innovation by solving user, customer, and agent needs.
-
-      - job: "Senior Innovation Consultant at Cardinal Health"
-        date: "2021 - 2025"
+      - company: "Nationwide"
+        date: "2025 – Present"
+        job: "Director, Technology Innovation Consultant Leader"
+        category: Career
+        content: "I returned to Nationwide to work on the everyday problems insurance agents face. My team explores where AI can simplify a task and where an agent’s judgment matters most."
+        focus: "AI agents, Design thinking"
+      - company: "Cardinal Health"
+        date: "2021 – 2025"
+        job: "Senior Innovation Consultant"
+        category: Career
+        content: "I worked on bringing hospital-level care into the home and explored how teams across Cardinal Health could use vision technology. That work earned an innovation award."
+        focus: "Vision technology, New business development"
         image: /images/experience/2021-cah.png
-        content: |
-          I was deeply involved in an innovative project that is reshaping patient care by offering hospital-grade services right at home, underscoring my dedication to shaking up industry norms.
-
-          Key Achievements:
-          - New Business Creation
-          - Vision Technology
-          - Design Thinking Workshop
-          - Innovation Award Winner for Vision as a Capability
-
-      - job: "Director, Application Owner at NetJets"
-        date: "2019 - 2021"
+      - company: "NetJets"
+        date: "2019 – 2021"
+        job: "Director, Application Owner"
+        category: Career
+        content: "I led the application teams supporting marketing, sales, and owner services. We updated the mobile app, overhauled the website, and modernized contract management."
+        focus: "Mobile, Web, Contract management"
         image: /images/experience/2020-nj.png
-        content: |
-          Oversaw IT application teams aligned with Marketing, Sales, and Owner Services business units. Committed to delivering exceptional digital experiences in tandem with achieving business goals.
-
-          Key Achievements:
-          - Mobile App Enhancement
-          - Website Overhaul
-          - Contract Management Modernization
-          - Team Engagement
-
-      - job: "Digital Application Owner at Bread Financial (Alliance Data)"
-        date: "2017 - 2019"
+      - company: "Bread Financial"
+        date: "2017 – 2019"
+        job: "Digital Application Owner"
+        category: Career
+        content: "At Alliance Data, now Bread Financial, I led work on a web application redesign and helped teams try new ideas through hackathons."
+        focus: "Web development, Hackathons"
         image: /images/experience/2018-ads.png
-        content: |
-          Championed the delivery of outstanding digital experiences, ensuring alignment with overarching business objectives.
-
-          Key Achievements:
-          - Web Application Revamp
-          - Hackathon Leadership
-          - Team Engagement
-
-      - job: "Application Suite Owner at Nationwide Insurance"
-        date: "2008 - 2017"
+      - company: "Nationwide"
+        date: "2008 – 2017"
+        job: "Application Suite Owner"
+        category: Career
+        content: "I led distributed teams supporting production systems and launching online insurance products, including a way to quote and bind property coverage. I also presented on agile leadership at TechCon."
+        focus: "A/B testing, Agile leadership"
         image: /images/experience/2010-nw.png
-        content: |
-          Steered multiple onshore and offshore teams using agile methodologies to cater to both production support and project demands. Served as the IT Development Executive (ITDE) for multiple new online products, while also taking on the role of IT Development Lead for the company's primary Internet program.
-
-          Key Achievements:
-          - Hackathon Leadership
-          - A/B Testing Initiatives
-          - Innovative IT Approach
-          - OYS Continuous Improvement IT Star winner
-          - Finalist for IT Outstanding Contribution Award
-          - Associate Choice award winner
-          - Presented on Agile Leadership at TechCon
-
-      - job: "Buckeyes For A Cure"
-        date: "2007 - 2014"
+      - company: "Buckeyes For A Cure"
+        date: "2007 – 2014"
+        job: "Co-founder & developer"
+        category: Building
+        content: "A fundraiser became a software project. We wanted every donor to be able to find their own buckeye in a record-sized necklace."
+        focus: "PHP, MySQL"
         image: /images/experience/2008-bfac.png
-        content: |
-          Created a web application to support the nonprofit I helped co-found. The app would allow people to purchase a buckeye to be part of the world's largest buckeye necklace. Users could then see a picture of their actual numbered buckeye.
-
-      - job: "Application Owner at Nationwide Insurance"
-        date: "2005 - 2008"
+      - company: "Nationwide"
+        date: "2005 – 2008"
+        job: "Senior Developer to Application Owner"
+        category: Career
+        content: "I moved from writing software to owning the Automated Loss Prevention application and introduced agile and Kaizen practices across the team."
+        focus: "Agile, Kaizen"
         image: /images/experience/2005-nw.png
-        content: |
-          Started off as a Sr. dev at Nationwide. Moved into an Application Enhancement Coordinator and then an Application Owner role. Drove new agile and Kaizen processes across the area. Responsible for our Automated Loss Prevention application.
-
-      - job: "Got married to my wife Alison"
+      - company: "Alison & me"
         date: "2004"
+        job: "We got married"
+        category: Life
+        content: "Alison and I met at Bowling Green State University. Four years after graduation, we got married."
         image: /images/experience/2004-marriage.png
-
-      - job: "Sr Dev at Modis and Progressive Medical"
-        date: "2002 - 2005"
+      - company: "Modis & Progressive Medical"
+        date: "2002 – 2005"
+        job: "Senior Developer"
+        category: Career
+        content: "I built the company website and an internal portal for pharmacies."
+        focus: "Web development"
         image: /images/experience/2002-progressive.png
-        content: |
-          Created our company internet site and internal portal for pharmacies.
-
-      - job: "BGSU"
+      - company: "BGSU"
         date: "2000"
+        job: "Bowling Green State University"
+        category: Life
+        content: "I graduated with a degree in computer science, joined ACM, played club water polo, and met my future wife."
         image: /images/experience/2000-bgsu.png
-        content: |
-          Met my future wife at BGSU and graduated with a Computer Science degree in 2000.
 
-          Extracurricular Activities:
-          - ACM Member
-          - Club Water Polo
-
-
-  # Achievements
   achievements:
     enable: true
-    # title: "Custom Name"
+    title: Recognition & Impact
     items:
-      - title: Cardinal Health - Innovation Award Winner for Vision as a Capability
-        content: Won teh applied learning Innovation Award for the work with leveraging Vision Technology as a capability across multiple business areas.
-        #url: "https://github.com/gurusabarish/hugo-profile"
+      - title: Vision as a Capability
+        label: Cardinal Health · Innovation Award
+        content: I received the Applied Learning Innovation Award for exploring how different business areas could share vision technology.
         image: /images/CAHInnovationAchievement.jpg
-      - title: Buckeyes For A Cure
-        content: Co-Founded the creation of the worlds largest buckeye necklace to help support the Stefanie Spielman fund for breast cancer research.
-        url: https://www.buckeyesforacure.com
-        image: /images/BFACAchievement.JPG
-      - title: 2011 Nationwide IT Associate Advisory Group
-        content: Developed a product using Artificial Intelligence.
+      - title: IT Associate Advisory Group
+        label: Nationwide · 2011
+        content: I served on a group of IT associates who advised Nationwide’s CIO.
         image: /images/NWAdvisoryGroupAchievement.jpg
-      - title: Nationwide - 2014 OYS Continuous Improvement IT Star Award
-        content: Reconized for helping drive continous improvement across our organization.
-      - title: Nationwide - 2013 IT Outstanding Contribution Award Finalist
-        content: Lead an effort to enable an online Property quote and bind application.
-        url: https://example.com
-      - title: Nationwide - 2013 IT Associate Choice Award Winner
-        content: Nationwides IT Associates chose a winner based on the finalist for the IT Outstanding Contribution Award.
-        url: https://example.com
+      - title: Buckeyes For A Cure
+        label: Community · Co-founder
+        content: We built the world’s largest buckeye necklace to raise money for breast cancer research through the Stefanie Spielman Fund.
+        image: /images/BFACAchievement.JPG
+    awards:
+      - year: 2014
+        title: OYS Continuous Improvement IT Star
+        content: Nationwide recognized my work helping teams improve how they deliver software.
+      - year: 2013
+        title: IT Outstanding Contribution Award finalist
+        content: I led an effort to let customers get a property insurance quote and bind coverage online.
+      - year: 2013
+        title: IT Associate Choice Award
+        content: Nationwide IT associates chose the project I led from among the Outstanding Contribution Award finalists.
 
-  # projects
   projects:
     enable: true
-    # title: "Custom Name"
+    title: Selected Work
     items:
-      - title: PIE Path
-        content: PIE Path helps professionals advance their careers by mastering Performance, Image, and Exposure through goal tracking, personal brand development, and network mapping.
-        image: /images/projects/PiePath.png
-        featured:
-          name: PIE Path
-          link: https://pie-path.com/
-
       - title: Witnessed
-        content: Witnessed helps college football fans chronicle the games they’ve attended and watched — building a living record of rivalries, road trips, and unforgettable moments. Track your matchups, see your fan stats grow, and relive the seasons that shaped your story. We’re currently in private beta — join the waitlist to get early access.
+        id: witnessed
+        current: true
+        status: Private beta
+        content: A personal history of college football. Keep track of the games you watched, the stadiums you visited, and the rivalries you saw unfold.
         image: /images/projects/WitnessedApp.png
-        featured:
-          name: Witnessed
-          link: https://witnessed.app/
-
-      - title: Hugo Profile Site
-        content: Leverage Hugo and GitHub pages for my personal portfolio. Also utilize GitHub actions to auto deploy.
-        image: /images/projects/PortfolioScreen.PNG
-        featured:
-          name: An Introvert's Insights
-          link: https://jonathan-cochran.github.io/
-        badges:
-          - "GitHub"
-          - "Hugo"
-          - "Bootstrap"
-          - "Javascript"
-        links:
-          - icon: fa fa-envelope
-            url: mailto:?subject=Hugo%20Profile%20Site&body=Check%20it%20out:%20https%3a%2f%2fjonathan-cochran.github.io%2f
-          - icon: fab fa-github
-            url: https://github.com/Jonathan-Cochran/jonathan-cochran.github.io
-
+        url: https://witnessed.app/
+        badges: [Sports, Data]
+        story: Two fans can watch the same season and have completely different records. Witnessed starts with the games each fan saw, distinguishing a trip to the stadium from watching at home. Those entries become personal matchup and season stats.
+        flow: [Game, Viewing history, Fan stats]
+      - title: PIE Path
+        id: pie-path
+        current: true
+        status: Career development
+        content: Turn career goals into a plan for performance, image, and exposure.
+        image: /images/projects/PiePath.png
+        url: https://pie-path.com/
+        badges: [Productivity, Data]
+        story: A completed goal tells you what you did. It says little about who knows your work. PIE Path pairs goal tracking with a network map so you can see which professional relationships you want to develop.
+        flow: [Career goals, Personal brand, Network map]
       - title: College Grant Wizard
-        content: A web app to that leverages OpenAI's GPT API to take student information and find the most appropriate grants / scholarships for them.
+        id: grant-wizard
+        status: AI application · Case study
+        content: Students enter a profile and get a shortlist of grants and scholarships that match their circumstances.
         image: /images/projects/CollegeGrantWizardScreen.PNG
-        featured:
-          name: College Grant Wizard
-          link: https://collegegrantwizard.com/
-        badges:
-          - "Wasp-Lang"
-          - "GPT 3.5 API"
-          - "PostgreSQL"
-          - "fly.io"
-          - "Netlify"
-          - "Stripe"
-          - "CSS"
-        links:
-          - icon: fab fa-github
-            url: https://github.com/Jonathan-Cochran/GrantAssistant
-
+        badges: [Wasp, GPT API, PostgreSQL, Stripe, Fly.io, Netlify]
+        story: The app combines Wasp and PostgreSQL with OpenAI’s GPT API to match student information to funding opportunities. The useful output is a starting point for research. Students still need to check eligibility and deadlines with each provider.
+        flow: [Student profile, GPT API, Shortlist]
       - title: Buckeyes For A Cure
-        content: Created a web application to support the Non-Profit I helped co-found. The app would allow people to purchase a buckeye to be part of the worlds largest buckeye necklace. User could then see a picture of their actual numbered buckeye.
+        id: buckeyes
+        status: Archive · Co-founder
+        content: A web app that let donors find their own buckeye on a giant necklace.
         image: /images/projects/BFACScreen.PNG
-        featured:
-          name: Buckeyes For A Cure
-          link: http://www.buckeyesforacure.com/
-        badges:
-          - "PHP"
-          - "MySQL"
-          - "HTML"
-          - "WordPress"
-          - "Javascript"
-#        links:
-#          - icon: fab fa-github
-#            url: https://github.com/gurusabarish/HugoProfileV2
+        badges: [PHP, MySQL, WordPress, JavaScript]
+        story: The bridge between the physical necklace and the website was a number. Each buckeye had its own identifier, so we could show a donor a photograph of the exact buckeye they purchased.
+        flow: [Donation, Buckeye number, Photo]
+      - title: This portfolio
+        id: portfolio
+        status: Open source
+        content: A personal site built on Hugo Profile with custom layouts and a little JavaScript.
+        image: /images/projects/PortfolioScreen.PNG
+        source: &portfolioRepo https://github.com/Jonathan-Cochran/jonathan-cochran.github.io
+        walkthrough: "#lab"
+        badges: [Hugo, JavaScript, Bootstrap, GitHub Actions]
+        story: I keep the content in one YAML file. Hugo turns it into static HTML using local template overrides, so the theme stays untouched. Pushing to main triggers a GitHub Actions build and publishes the result to GitHub Pages.
+        flow: [config.yaml, Hugo, GitHub Pages]
 
-  # Education
+  lab:
+    enable: true
+    title: The Lab
+    name: How this site works
+    content: Follow the headline at the top of this page from a line of text to a live website.
+    repo: *portfolioRepo
+    steps:
+      - label: Edit
+        title: Write the headline once
+        content: I keep the words on this page in config.yaml. Changing one field lets me rewrite the headline without touching the layout.
+        path: config.yaml
+        link: View the content file
+      - label: Template
+        title: Give the words a place
+        content: My homepage template tells Hugo where to put the headline. The same template works for every edit, and I can customize it without changing the original Hugo Profile theme.
+        path: layouts/partials/sections/hero/index.html
+        link: Read the template
+      - label: Build
+        title: Turn the template into HTML
+        content: GitHub Actions runs Hugo on pull requests and pushes to main. Hugo fills in the headline and writes a compact page to public/index.html.
+        path: .github/workflows/deploy_gh_pages.yaml
+        link: Inspect the workflow
+      - label: Publish
+        title: Serve the finished page
+        content: Only a build from main publishes the generated files to GitHub Pages. Your browser gets the headline in the HTML, so you can read it even with JavaScript turned off.
+        link: Browse the repository
+
   education:
     enable: false
     # title: "Custom Name"
@@ -377,7 +326,7 @@ params:
     items:
       - title: "Bachelor of Computer Science"
         school:
-          name: "Bowling Green State Universtiy"
+          name: "Bowling Green State University"
           url: "https://www.bgsu.edu/"
         date: "1996 - 2000"
         content: |-
@@ -389,7 +338,7 @@ params:
   contact:
     enable: true
     # title: "Custom Name"
-    content: My inbox is always open. Whether you have a question or just want to say hi, I’ll try my best to get back to you!
+    content: Building something interesting? I’d love to hear what you’re trying and where you’re stuck.
     email: jonathan.cochran@gmail.com
     btnName: Mail me
     # formspree:

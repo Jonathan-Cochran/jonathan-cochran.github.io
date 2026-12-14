@@ -1,0 +1,33 @@
+<section id="projects">
+  <div class="section-head">
+    <h2>{{ .title }}</h2>
+    <button id="reset-tags" hidden>Show all projects ×</button>
+  </div>
+  <div class="work-grid">
+    {{ range .items }}
+    <article id="{{ .id }}">
+      <a class="screen" href="{{ .image }}" aria-label="Full screenshot of {{ .title }}">
+        <img loading="lazy" src="{{ .image }}" alt="{{ .title }} preview">
+      </a>
+      <div class="description">
+        <small>{{ .status }}</small>
+        <h3>{{ .title }}</h3>
+        <p>{{ .content }}</p>
+        <div class="tags">{{ range .badges }}<button disabled aria-pressed="false">{{ . }}</button>{{ end }}</div>
+        {{ if or .url .source }}
+        <div class="actions">
+          {{ with .url }}<a href="{{ . }}">Visit app ↗</a>{{ end }}
+          {{ with .walkthrough }}<a href="{{ . }}">How this site works ↓</a>{{ end }}
+          {{ with .source }}<a href="{{ . }}">View source ↗</a>{{ end }}
+        </div>
+        {{ end }}
+        <details>
+          <summary>How it works</summary>
+          <p>{{ .story }}</p>
+          <ol class="flow">{{ range .flow }}<li>{{ . }}</li>{{ end }}</ol>
+        </details>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>

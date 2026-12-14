@@ -1,0 +1,58 @@
+{{ define "head" }}
+<meta name="description" content="{{ .Site.Params.description }}">
+{{ end }}
+{{ define "main" }}
+<main class="profile primary-font">
+  {{ partial "sections/hero/index.html" . }}
+  {{ if .Site.Params.projects.enable }}{{ partial "sections/work.html" .Site.Params.projects }}{{ end }}
+  {{ if .Site.Params.experience.enable }}{{ partial "sections/experience.html" .Site.Params.experience }}{{ end }}
+  {{ with .Site.Params.achievements }}{{ if .enable }}
+  <section id="achievements">
+    <h2>{{ .title }}</h2>
+    <div class="stories">
+      {{ range .items }}
+      <article>
+        <a href="{{ .image }}" aria-label="View photo for {{ .title }}"><img loading="lazy" src="{{ .image }}" alt=""></a>
+        <small>{{ .label }}</small>
+        <h3>{{ .title }}</h3>
+        <p>{{ .content }}</p>
+      </article>
+      {{ end }}
+    </div>
+    {{ range .awards }}
+    <details class="award">
+      <summary><time>{{ .year }}</time>{{ .title }}</summary>
+      <p>{{ .content }}</p>
+    </details>
+    {{ end }}
+  </section>
+  {{ end }}{{ end }}
+  {{ with .Site.Params.about }}{{ if .enable }}
+  <section id="about">
+    <div>
+      <h2>{{ .title }}</h2>
+      {{ .content | markdownify }}
+    </div>
+    <img loading="lazy" src="{{ .image }}" alt="Jonathan Cochran">
+    <dl>{{ range .focus }}<div><dt>{{ .name }}</dt><dd>{{ .tools }}</dd></div>{{ end }}</dl>
+  </section>
+  {{ end }}{{ end }}
+  {{ if .Site.Params.lab.enable }}{{ partial "sections/lab.html" .Site.Params.lab }}{{ end }}
+  {{ with .Site.Params.contact }}{{ if .enable }}
+  <section id="contact">
+    <h2>Get in touch</h2>
+    <p>{{ .content }}</p>
+    <div class="actions">
+      <a class="action" href="mailto:{{ .email }}">{{ .email }}</a>
+      <button data-copy="{{ .email }}" hidden>Copy email</button>
+    </div>
+  </section>
+  {{ end }}{{ end }}
+  <dialog aria-label="Jump to">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <input type="search" placeholder="Find a project or section…" aria-label="Find a project or section">
+    <nav aria-label="Shortcuts"></nav>
+    <p hidden>No matches</p>
+  </dialog>
+</main>
+{{ end }}
